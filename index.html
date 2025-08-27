@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+            margin: 0.5rem;
+            display: block;
+            width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Redirect Test</h1>
+        <p class="description">Test the redirect flow or access pages directly</p>
+        
+        <button class="btn" onclick="redirect()">Go! (HTTP Redirect)</button>
+        <button class="btn btn-secondary" onclick="directAccess()">Direct Access (HTTPS)</button>
+    </div>
+
+    <script>
+        function redirect() {
+            // Redirect to the second domain (http endpoint) - will trigger 307 redirect
+            window.location.href = 'http://astonishing-madeleine-1ed483.netlify.app/';
+        }
+        
+        function directAccess() {
+            // Direct access to the same page via HTTPS - no redirect
+            window.location.href = 'https://astonishing-madeleine-1ed483.netlify.app/';
+        }
+    </script>
+</body>
+</html>
